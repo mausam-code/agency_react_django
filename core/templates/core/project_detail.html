@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ project.name }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1>{{ project.name }}</h1>
+                <p class="text-muted">{{ project.description }}</p>
+            </div>
+            <div>
+                <span class="badge bg-{% if project.status == 'completed' %}success{% elif project.status == 'in_progress' %}primary{% elif project.status == 'on_hold' %}warning{% else %}secondary{% endif %} fs-6">
+                    {{ project.get_status_display }}
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <h4 class="text-primary">{{ progress }}%</h4>
+                <p class="mb-0">Progress</p>
+                <div class="progress mt-2">
+                    <div class="progress-bar" style="width: {{ progress }}%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <h4 class="text-success">${{ project.budget|floatformat:0 }}</h4>
+                <p class="mb-0">Budget</p>
+                <small class="text-muted">Spent: ${{ project.actual_cost|floatformat:0 }}</small>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <h4 class="text-info">{{ tasks.count }}</h4>
+                <p class="mb-0">Total Tasks</p>
+                <small class="text-muted">{{ tasks|length }} tasks</small>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <h4 class="text-warning">{{ project.team_members.count }}</h4>
+                <p class="mb-0">Team Members</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Recent Tasks</h5>
+                {% if can_edit %}
+                <a href="{% url 'core:create_project_task' project.id %}" class="btn btn-sm btn-primary">
+                    <i class="fas fa-plus"></i> Add Task
+                </a>
+                {% endif %}
+            </div>
+            <div class="card-body">
+                {% if recent_tasks %}
+                    {% for task in recent_tasks %}
+                    <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                        <div>
+                            <strong>{{ task.title }}</strong><br>
+                            <small class="text-muted">Assigned to: {{ task.assigned_to.first_name }} {{ task.assigned_to.last_name }}</small>
+                        </div>
+                        <div>
+                            <span class="badge bg-{% if task.status == 'completed' %}success{% elif task.status == 'in_progress' %}primary{% elif task.status == 'review' %}warning{% else %}secondary{% endif %}">
+                                {{ task.get_status_display }}
+                            </span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    
+                    <div class="text-center mt-3">
+                        <a href="{% url 'core:task_list' %}?project={{ project.id }}" class="btn btn-outline-primary">
+                            View All Tasks
+                        </a>
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-tasks fa-2x text-muted mb-2"></i>
+                        <p class="text-muted">No tasks yet</p>
+                        {% if can_edit %}
+                        <a href="{% url 'core:create_project_task' project.id %}" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Create First Task
+                        </a>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Project Details</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <strong>Manager:</strong><br>
+                    {{ project.manager.first_name }} {{ project.manager.last_name }}
+                </div>
+                
+                <div class="mb-3">
+                    <strong>Client:</strong><br>
+                    {{ project.client.first_name }} {{ project.client.last_name }}
+                </div>
+                
+                <div class="mb-3">
+                    <strong>Timeline:</strong><br>
+                    {{ project.start_date }} - {{ project.end_date }}
+                </div>
+                
+                <div class="mb-3">
+                    <strong>Priority:</strong><br>
+                    <span class="badge bg-{% if project.priority == 'urgent' %}danger{% elif project.priority == 'high' %}warning{% elif project.priority == 'medium' %}info{% else %}secondary{% endif %}">
+                        {{ project.get_priority_display }}
+                    </span>
+                </div>
+                
+                <div class="mb-3">
+                    <strong>Team Members:</strong><br>
+                    {% for member in project.team_members.all %}
+                        <span class="badge bg-light text-dark me-1 mb-1">
+                            {{ member.first_name }} {{ member.last_name }}
+                        </span>
+                    {% empty %}
+                        <span class="text-muted">No team members assigned</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

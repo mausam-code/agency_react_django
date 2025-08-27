@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">Edit Profile</h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="text-center py-5">
+                    <i class="fas fa-user-edit fa-3x text-muted mb-3"></i>
+                    <h5>Profile Editor</h5>
+                    <p class="text-muted">Update your personal information and preferences.</p>
+                    <p class="text-info">Profile editing form will be implemented here.</p>
+                    <a href="{% url 'accounts:my_profile' %}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

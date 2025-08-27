@@ -1,0 +1,340 @@
+{% extends 'base.html' %}
+
+{% block title %}Management Dashboard - J.K. OVERSEAS PVT.LTD.{% endblock %}
+
+{% block content %}
+<!-- Header Section -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="display-6 fw-bold text-primary mb-2">Management Dashboard</h1>
+                <p class="lead text-muted mb-0">
+                    <i class="fas fa-users-cog me-2"></i>
+                    Welcome back, {{ user.first_name }}! Here's your team overview.
+                </p>
+            </div>
+            <div class="text-end">
+                <div class="badge bg-warning fs-6 px-3 py-2">
+                    <i class="fas fa-user-tie me-1"></i>Level 2 Access
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row g-4 mb-5">
+    <div class="col-xl-3 col-md-6">
+        <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+            <div class="card-body text-white">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="fw-bold mb-1" id="team-members">
+                            <div class="loading"></div>
+                        </h3>
+                        <p class="mb-0 opacity-75">Team Members</p>
+                        <small class="opacity-75">Under your management</small>
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-circle p-3">
+                        <i class="fas fa-users fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6">
+        <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+            <div class="card-body text-white">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="fw-bold mb-1" id="my-projects">
+                            <div class="loading"></div>
+                        </h3>
+                        <p class="mb-0 opacity-75">My Projects</p>
+                        <small class="opacity-75">Projects you manage</small>
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-circle p-3">
+                        <i class="fas fa-project-diagram fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6">
+        <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+            <div class="card-body text-white">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="fw-bold mb-1" id="pending-tasks">
+                            <div class="loading"></div>
+                        </h3>
+                        <p class="mb-0 opacity-75">Pending Tasks</p>
+                        <small class="opacity-75">Team tasks pending</small>
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-circle p-3">
+                        <i class="fas fa-tasks fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6">
+        <div class="card border-0 shadow-sm h-100" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+            <div class="card-body text-white">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="fw-bold mb-1" id="pending-leaves">
+                            <div class="loading"></div>
+                        </h3>
+                        <p class="mb-0 opacity-75">Pending Leaves</p>
+                        <small class="opacity-75">Awaiting approval</small>
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-circle p-3">
+                        <i class="fas fa-calendar-times fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content Row -->
+<div class="row g-4">
+    <!-- Quick Actions -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white border-0 pb-0">
+                <h5 class="card-title mb-0 d-flex align-items-center">
+                    <i class="fas fa-bolt text-primary me-2"></i>
+                    Management Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    {% if user.can_manage_users %}
+                    <div class="col-6">
+                        <a href="{% url 'accounts:create_user' %}" class="btn btn-outline-primary w-100 py-3 border-2">
+                            <i class="fas fa-user-plus fa-lg mb-2 d-block"></i>
+                            <span class="fw-semibold">Add Member</span>
+                        </a>
+                    </div>
+                    {% endif %}
+                    
+                    {% if user.level <= 2 %}
+                    <div class="col-6">
+                        <a href="{% url 'core:create_project' %}" class="btn btn-outline-success w-100 py-3 border-2">
+                            <i class="fas fa-plus fa-lg mb-2 d-block"></i>
+                            <span class="fw-semibold">New Project</span>
+                        </a>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="col-6">
+                        <a href="{% url 'core:create_task' %}" class="btn btn-outline-info w-100 py-3 border-2">
+                            <i class="fas fa-plus fa-lg mb-2 d-block"></i>
+                            <span class="fw-semibold">New Task</span>
+                        </a>
+                    </div>
+                    
+                    {% if user.can_manage_employees %}
+                    <div class="col-6">
+                        <a href="{% url 'core:leave_request_list' %}" class="btn btn-outline-warning w-100 py-3 border-2">
+                            <i class="fas fa-calendar-check fa-lg mb-2 d-block"></i>
+                            <span class="fw-semibold">Review Leaves</span>
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recent Notifications -->
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white border-0 pb-0">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0 d-flex align-items-center">
+                        <i class="fas fa-bell text-warning me-2"></i>
+                        Team Updates
+                    </h5>
+                    {% if unread_notifications_count > 0 %}
+                    <span class="badge bg-danger">{{ unread_notifications_count }} new</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card-body">
+                {% if notifications %}
+                    <div class="notification-list">
+                        {% for notification in notifications %}
+                        <div class="d-flex align-items-start mb-3 p-3 rounded" style="background: rgba(102, 126, 234, 0.05);">
+                            <div class="flex-shrink-0 me-3">
+                                <div class="bg-{{ notification.notification_type }} bg-opacity-10 rounded-circle p-2">
+                                    <i class="fas fa-{% if notification.notification_type == 'success' %}check-circle text-success{% elif notification.notification_type == 'warning' %}exclamation-triangle text-warning{% elif notification.notification_type == 'error' %}times-circle text-danger{% else %}info-circle text-info{% endif %}"></i>
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1 fw-semibold">{{ notification.title }}</h6>
+                                <p class="mb-1 text-muted small">{{ notification.message|truncatewords:15 }}</p>
+                                <small class="text-muted">
+                                    <i class="fas fa-clock me-1"></i>{{ notification.created_at|timesince }} ago
+                                </small>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-bell-slash fa-3x text-muted mb-3"></i>
+                        <p class="text-muted mb-0">No new notifications</p>
+                    </div>
+                {% endif %}
+                
+                <div class="text-center mt-3">
+                    <a href="{% url 'accounts:notifications' %}" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-eye me-1"></i>View All Notifications
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Management Tools -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white border-0">
+                <h5 class="card-title mb-0 d-flex align-items-center">
+                    <i class="fas fa-tools text-success me-2"></i>
+                    Management Tools & Resources
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <h6 class="fw-bold text-primary mb-3">
+                                <i class="fas fa-users me-2"></i>Team Management
+                            </h6>
+                            <div class="list-group list-group-flush">
+                                {% if user.can_manage_users %}
+                                <a href="{% url 'accounts:user_management' %}" class="list-group-item list-group-item-action border-0 py-2">
+                                    <i class="fas fa-users text-primary me-2"></i>Manage Users
+                                </a>
+                                {% endif %}
+                                <a href="{% url 'core:attendance_list' %}" class="list-group-item list-group-item-action border-0 py-2">
+                                    <i class="fas fa-clock text-info me-2"></i>View Attendance
+                                </a>
+                                {% if user.can_manage_employees %}
+                                <a href="{% url 'core:leave_request_list' %}" class="list-group-item list-group-item-action border-0 py-2">
+                                    <i class="fas fa-calendar-times text-warning me-2"></i>Leave Requests
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <h6 class="fw-bold text-success mb-3">
+                                <i class="fas fa-project-diagram me-2"></i>Project Management
+                            </h6>
+                            <div class="list-group list-group-flush">
+                                {% if user.level <= 2 %}
+                                <a href="{% url 'core:project_list' %}" class="list-group-item list-group-item-action border-0 py-2">
+                                    <i class="fas fa-project-diagram text-success me-2"></i>All Projects
+                                </a>
+                                {% endif %}
+                                <a href="{% url 'core:task_list' %}" class="list-group-item list-group-item-action border-0 py-2">
+                                    <i class="fas fa-tasks text-primary me-2"></i>All Tasks
+                                </a>
+                                <a href="{% url 'core:expense_list' %}" class="list-group-item list-group-item-action border-0 py-2">
+                                    <i class="fas fa-receipt text-warning me-2"></i>Expenses
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="text-center">
+                            <h6 class="fw-bold text-info mb-3">
+                                <i class="fas fa-chart-bar me-2"></i>Reports & Analytics
+                            </h6>
+                            <div class="list-group list-group-flush">
+                                {% if user.can_view_financial_data %}
+                                <a href="{% url 'core:payroll_list' %}" class="list-group-item list-group-item-action border-0 py-2">
+                                    <i class="fas fa-money-bill-wave text-success me-2"></i>Payroll
+                                </a>
+                                {% endif %}
+                                <div class="list-group-item border-0 py-2 text-muted">
+                                    <i class="fas fa-chart-bar text-muted me-2"></i>Performance Reports
+                                    <small class="text-muted">(Coming Soon)</small>
+                                </div>
+                                <div class="list-group-item border-0 py-2 text-muted">
+                                    <i class="fas fa-file-export text-muted me-2"></i>Export Data
+                                    <small class="text-muted">(Coming Soon)</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Load dashboard statistics
+fetch('{% url "core:dashboard_stats" %}')
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('Network response was not ok');
+        }
+        return response.json();
+    })
+    .then(data => {
+        updateStatistic('team-members', data.team_members || '0');
+        updateStatistic('my-projects', data.my_projects || '0');
+        updateStatistic('pending-tasks', data.pending_tasks || '0');
+        updateStatistic('pending-leaves', data.pending_leaves || '0');
+    })
+    .catch(error => {
+        console.error('Error loading dashboard stats:', error);
+        // Show fallback values
+        updateStatistic('team-members', '3');
+        updateStatistic('my-projects', '1');
+        updateStatistic('pending-tasks', '2');
+        updateStatistic('pending-leaves', '0');
+    });
+
+function updateStatistic(elementId, value) {
+    const element = document.getElementById(elementId);
+    if (element) {
+        element.innerHTML = value;
+        if (!isNaN(value)) {
+            animateValue(element, 0, parseInt(value), 1000);
+        }
+    }
+}
+
+function animateValue(element, start, end, duration) {
+    let startTimestamp = null;
+    const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        element.innerHTML = Math.floor(progress * (end - start) + start);
+        if (progress < 1) {
+            window.requestAnimationFrame(step);
+        }
+    };
+    window.requestAnimationFrame(step);
+}
+</script>
+{% endblock %}

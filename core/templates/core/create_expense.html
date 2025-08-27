@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Submit Expense{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">Submit Expense</h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="text-center py-5">
+                    <i class="fas fa-receipt fa-3x text-muted mb-3"></i>
+                    <h5>Expense Report</h5>
+                    <p class="text-muted">Submit an expense report for reimbursement.</p>
+                    <p class="text-info">Expense submission form will be implemented here.</p>
+                    <a href="{% url 'core:expense_list' %}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Expenses
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
